@@ -102,14 +102,14 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
-      ARTIFACTS: ${{ runner.temp }}/binaries
+      ARTIFACTS: /tmp/file-size-binaries
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
       - uses: actions/download-artifact@v4
         with:
-          path: ${{ runner.temp }}/binaries
+          path: /tmp/file-size-binaries
           merge-multiple: true
       - name: Update main.binaries and publish release
         run: |
