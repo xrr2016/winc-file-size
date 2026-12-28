@@ -9,7 +9,7 @@
 
 ## 安装
 
-在 Winc 中打开「设置 → 插件 → 添加插件 → 加载开发插件」，选择本目录。首次启用时批准启动脚本/二进制进程与工作区文件权限。macOS / Linux 下 `bin/file-size.sh` 需有可执行权限（`chmod +x bin/file-size.sh`），GitHub Actions 提交时会保留该权限。
+在 Winc 中打开「设置 → 插件 → 添加插件 → 加载开发插件」，选择本目录。首次启用时批准进程与工作区文件权限。macOS / Linux 下 `bin/file-size.sh` 需有可执行权限（`chmod +x bin/file-size.sh`），GitHub Actions 提交时会保留该权限。
 
 ## 实现方式
 

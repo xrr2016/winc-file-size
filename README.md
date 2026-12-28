@@ -9,7 +9,7 @@ A Winc code plugin that shows the current file's size directly in the status bar
 
 ## Install
 
-In Winc, open Settings → Plugins → Add Plugin → Load Development Plugin and select this directory. Approve the launcher/binary process and workspace file permissions the first time you enable the plugin. On macOS / Linux, `bin/file-size.sh` must be executable (`chmod +x bin/file-size.sh`), which GitHub Actions preserves when committing it.
+In Winc, open Settings → Plugins → Add Plugin → Load Development Plugin and select this directory. Approve the process and workspace file permissions the first time you enable the plugin. On macOS / Linux, `bin/file-size.sh` must be executable (`chmod +x bin/file-size.sh`), which GitHub Actions preserves when committing it.
 
 ## How it works
 

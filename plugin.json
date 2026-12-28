@@ -8,11 +8,7 @@
   "version": "0.4.0",
   "winc": ">=0.4.0",
   "platforms": ["macos", "windows", "linux"],
-  "permissions": [
-    { "kind": "process", "command": "${plugin:dir}/bin/file-size.sh" },
-    { "kind": "process", "command": "${plugin:dir}/bin/file-size.exe" },
-    { "kind": "file", "scope": "workspace" }
-  ],
+  "permissions": ["process", { "kind": "file", "scope": "workspace" }],
   "main": {
     "command": {
       "default": "${plugin:dir}/bin/file-size.sh",

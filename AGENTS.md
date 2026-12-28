@@ -11,7 +11,7 @@ Winc **code plugin** (`type: "code"`, Winc >= 0.4.0). Go source `main.go` (+ `go
 
 ## Manifest & binaries
 - `main.command` has no CPU-arch selector: `default` = `${plugin:dir}/bin/file-size.sh` (POSIX launcher picks `file-size-<os>-<arch>` via `uname -s`/`uname -m`), `windows` = `${plugin:dir}/bin/file-size.exe`. Launcher and binaries need executable bits; `main.files` must list each binary explicitly because directories are not packed.
-- Permissions must cover the exact launched path with no arguments: `${plugin:dir}/bin/file-size.sh` and `${plugin:dir}/bin/file-size.exe`, plus `file` scope `workspace`. A permission that does not match `main.command` produces Winc's `权限未覆盖` warning — keep them in sync.
+- Permissions: blanket `"process"` plus `{"kind":"file","scope":"workspace"}`. Scoped `{"kind":"process","command":"${plugin:dir}/bin/file-size.exe"}` produced Winc's `权限未覆盖` warning for the Windows binary command (and `command: "go"` with args had the same issue for `go run`); do not narrow `process` back to a plugin path or command until verified in Winc. Approving `"process"` prompts the user once on first enable.
 - Manifest name/description are `%plugin.name%` / `%plugin.description%` keys resolved from both `locales/en-US.json` and `locales/zh-CN.json` — update both when changing either.
 - Keep `version` in `plugin.json` (currently `0.4.0`) aligned with `CHANGELOG.md`.
 
