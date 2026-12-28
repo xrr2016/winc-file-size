@@ -5,16 +5,27 @@
   "id": "file-size",
   "name": "%plugin.name%",
   "description": "%plugin.description%",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "winc": ">=0.4.0",
   "platforms": ["macos", "windows", "linux"],
   "permissions": [
-    { "kind": "process", "command": "go" },
+    { "kind": "process", "command": "${plugin:dir}/bin/file-size.sh" },
+    { "kind": "process", "command": "${plugin:dir}/bin/file-size.exe" },
     { "kind": "file", "scope": "workspace" }
   ],
   "main": {
-    "command": "go run ${plugin:dir}/main.go",
-    "files": ["go.mod"],
+    "command": {
+      "default": "${plugin:dir}/bin/file-size.sh",
+      "windows": "${plugin:dir}/bin/file-size.exe"
+    },
+    "files": [
+      "bin/file-size.sh",
+      "bin/file-size-darwin-amd64",
+      "bin/file-size-darwin-arm64",
+      "bin/file-size-linux-amd64",
+      "bin/file-size-linux-arm64",
+      "bin/file-size.exe"
+    ],
     "documents": ["*"]
   },
   "contributes": {}

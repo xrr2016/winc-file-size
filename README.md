@@ -4,15 +4,20 @@ A Winc code plugin that shows the current file's size directly in the status bar
 
 ## Requirements
 
-- Go toolchain on the `PATH` (`go` command)
+- None at runtime: prebuilt binaries in `bin/` cover macOS, Linux (amd64 / arm64) and Windows (amd64).
+- Go 1.21+ is only needed to build from source.
 
 ## Install
 
-In Winc, open Settings → Plugins → Add Plugin → Load Development Plugin and select this directory. Approve the Go process and workspace file permissions the first time you enable the plugin.
+In Winc, open Settings → Plugins → Add Plugin → Load Development Plugin and select this directory. Approve the launcher/binary process and workspace file permissions the first time you enable the plugin. On macOS / Linux, `bin/file-size.sh` must be executable (`chmod +x bin/file-size.sh`), which GitHub Actions preserves when committing it.
 
 ## How it works
 
-`main.go` is the plugin's main process, started with `go run ${plugin:dir}/main.go`. It reads JSON-RPC messages from Winc over stdin / stdout and tracks the active editor through `winc/activeEditorChanged`. For a file-backed document it measures the size on disk with `os.Stat` and publishes the formatted value (B / KB / MB / GB) to the status bar with `winc/setStatus` (`align: "right"`).
+`main.go` is the plugin source, compiled into `bin/file-size-<os>-<arch>` (Windows: `bin/file-size.exe`). Winc starts `bin/file-size.sh` on macOS / Linux — which selects the binary by `uname -s` / `uname -m` — and `bin/file-size.exe` on Windows. The process reads JSON-RPC messages from Winc over stdin / stdout and tracks the active editor through `winc/activeEditorChanged`. For a file-backed document it measures the size on disk with `os.Stat` and publishes the formatted value (B / KB / MB / GB) to the status bar with `winc/setStatus` (`align: "right"`).
+
+## Building
+
+`.github/workflows/build.yml` builds and commits all binaries into `bin/` on pushes that touch the Go sources (and via manual `workflow_dispatch`), so binaries are never compiled locally. It runs `gofmt`, `go vet`, `go test`, then cross-compiles each target with `CGO_ENABLED=0 go build -trimpath -ldflags="-s -w"`, uploads them as artifacts and commits them with `[skip ci]` to avoid re-triggering itself.
 
 ## Notes
 

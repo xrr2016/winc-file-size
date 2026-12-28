@@ -1,0 +1,94 @@
+name: Build plugin binaries
+
+on:
+  push:
+    branches: [master, main]
+    paths:
+      - main.go
+      - go.mod
+      - main_test.go
+      - bin/file-size.sh
+      - .github/workflows/build.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Check formatting
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "$unformatted"
+            exit 1
+          fi
+      - run: go vet ./...
+      - run: go test ./...
+
+  build:
+    needs: check
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - goos: darwin
+            goarch: amd64
+            out: file-size-darwin-amd64
+          - goos: darwin
+            goarch: arm64
+            out: file-size-darwin-arm64
+          - goos: linux
+            goarch: amd64
+            out: file-size-linux-amd64
+          - goos: linux
+            goarch: arm64
+            out: file-size-linux-arm64
+          - goos: windows
+            goarch: amd64
+            out: file-size.exe
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Build
+        env:
+          CGO_ENABLED: "0"
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
+        run: go build -trimpath -ldflags="-s -w" -o "bin/${{ matrix.out }}" .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.out }}
+          path: bin/${{ matrix.out }}
+
+  commit:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: bin
+          merge-multiple: true
+      - name: Commit binaries
+        run: |
+          chmod +x bin/file-size.sh bin/file-size-darwin-* bin/file-size-linux-*
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bin
+          git diff --cached --quiet || git commit -m "chore: build plugin binaries [skip ci]"
+          git push

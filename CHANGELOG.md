@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- Ship prebuilt Go binaries in `bin/` built by GitHub Actions; no Go toolchain needed at runtime. macOS / Linux use an architecture-selecting launcher script, Windows uses `file-size.exe`.
+
 ## 0.3.0
 
 - Rewritten in Go (`main.go`, launched via `go run`); requires Go on PATH instead of Python 3. Same status bar behavior.
