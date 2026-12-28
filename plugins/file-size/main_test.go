@@ -121,3 +121,39 @@ func TestProtocolFlow(t *testing.T) {
 		t.Errorf("cleared status text = %v, want null", *status.Text)
 	}
 }
+
+func TestAnswersUnknownRequest(t *testing.T) {
+	body := `{"jsonrpc":"2.0","id":7,"method":"winc/unknown","params":{"future":1}}`
+	input := fmt.Sprintf("Content-Length: %d\r\n\r\n%s", len(body), body) +
+		frame(t, "winc/futureNotification", map[string]any{"future": true}) +
+		frame(t, "winc/exit", map[string]any{})
+
+	r := bufio.NewReader(strings.NewReader(input))
+	var out bytes.Buffer
+	st := &state{out: &out}
+	for {
+		msg, err := readMessage(r)
+		if err != nil {
+			t.Fatalf("readMessage: %v", err)
+		}
+		if st.handle(msg) {
+			break
+		}
+	}
+
+	raw := out.String()
+	_, body, ok := strings.Cut(raw, "\r\n\r\n")
+	if !ok {
+		t.Fatalf("no frame in %q", raw)
+	}
+	if rest := body; strings.Contains(rest, "Content-Length:") {
+		t.Fatalf("expected one frame, got %q", raw)
+	}
+	var resp response
+	if err := json.Unmarshal([]byte(body), &resp); err != nil {
+		t.Fatal(err)
+	}
+	if resp.JSONRPC != "2.0" || string(resp.ID) != "7" || resp.Error == nil || resp.Error.Code != -32601 {
+		t.Errorf("response = %+v", resp)
+	}
+}

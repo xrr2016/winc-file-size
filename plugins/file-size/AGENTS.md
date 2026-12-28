@@ -4,7 +4,7 @@ Winc Registry **code plugin** (`type: "code"`, Winc >= 0.4.0) at `plugins/file-s
 
 ## Runtime / protocol
 - The launched binary is a long-lived child process speaking JSON-RPC over stdin/stdout with `Content-Length` headers, blank line, then UTF-8 body. **Never print to stdout** — unframed output breaks the Winc protocol; log to stderr instead.
-- Outgoing messages are notifications (`{"jsonrpc":"2.0","method":...,"params":...}`) with no `id` or reply correlation.
+- Outgoing messages are notifications (`{"jsonrpc":"2.0","method":...,"params":...}`) with no `id` or reply correlation. The only replies are JSON-RPC errors (`{"jsonrpc":"2.0","id":...,"error":{"code":-32601,"message":...}}`) to requests (messages with a non-null `id`) whose method is unknown; messages without an `id` and unknown notifications are ignored. Answers to requests this process sent have no `method` and are ignored.
 - Handled methods: `winc/initialize`, `winc/settingsChanged`, `winc/activeEditorChanged`, `winc/documentSaved`, `winc/exit`. `documentSaved` refreshes only when `params.path == state.path`; a non-string/missing `path` on `activeEditorChanged` keeps the previously tracked path. `winc/statusClicked` is ignored (no click notification).
 - Status item `id: "size"` is published via `winc/setStatus` (`align: "left"`, the start of the plugin's right-side status item group — Winc's API has no absolute left-edge placement). Clearing sends `"text": null` and no tooltip/align.
 - Size comes from `os.Stat` on disk: unsaved buffer changes are excluded, and paths outside the workspace (no `file` permission) show no size. The hover tooltip hardcodes Chinese `字节`.

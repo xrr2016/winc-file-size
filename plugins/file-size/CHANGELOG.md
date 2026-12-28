@@ -3,6 +3,7 @@
 ## 0.5.0
 
 - Prepared for Winc Registry: `plugins/file-size/` layout, two-segment ID, MIT `LICENSE`, `license` field, `winc >=0.4.0`, and `main.binaries` for six OS/architecture release archives extracted to `.winc-bin/`. Data handling documented in the READMEs. Status item now uses `align: "left"` and click-to-notify was removed.
+- JSON-RPC 2.0 request compliance: requests with an `id` whose method is unknown (e.g. `winc/unknown` from `wp test`) now get an error reply with code `-32601`; unknown notifications and replies without `method` are ignored.
 
 ## 0.4.0
 

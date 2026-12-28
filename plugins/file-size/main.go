@@ -17,15 +17,28 @@ import (
 )
 
 type message struct {
-	JSONRPC string         `json:"jsonrpc"`
-	Method  string         `json:"method"`
-	Params  map[string]any `json:"params"`
+	JSONRPC string          `json:"jsonrpc"`
+	ID      json.RawMessage `json:"id"`
+	Method  string          `json:"method"`
+	Params  map[string]any  `json:"params"`
 }
 
 type notification struct {
 	JSONRPC string `json:"jsonrpc"`
 	Method  string `json:"method"`
 	Params  any    `json:"params"`
+}
+
+type response struct {
+	JSONRPC string          `json:"jsonrpc"`
+	ID      json.RawMessage `json:"id"`
+	Error   *rpcError       `json:"error,omitempty"`
+	Result  any             `json:"result,omitempty"`
+}
+
+type rpcError struct {
+	Code    int    `json:"code"`
+	Message string `json:"message"`
 }
 
 type statusParams struct {
@@ -74,8 +87,8 @@ func readMessage(r *bufio.Reader) (*message, error) {
 	return &msg, nil
 }
 
-func send(w io.Writer, method string, params any) error {
-	body, err := json.Marshal(notification{JSONRPC: "2.0", Method: method, Params: params})
+func write(w io.Writer, value any) error {
+	body, err := json.Marshal(value)
 	if err != nil {
 		return err
 	}
@@ -84,6 +97,14 @@ func send(w io.Writer, method string, params any) error {
 	frame = append(frame, body...)
 	_, err = w.Write(frame)
 	return err
+}
+
+func send(w io.Writer, method string, params any) error {
+	return write(w, notification{JSONRPC: "2.0", Method: method, Params: params})
+}
+
+func (s *state) replyError(id json.RawMessage, code int, msg string) error {
+	return write(s.out, response{JSONRPC: "2.0", ID: id, Error: &rpcError{Code: code, Message: msg}})
 }
 
 func human(size int64) string {
@@ -148,10 +169,15 @@ func (s *state) refresh(newPath *string) error {
 }
 
 func (s *state) handle(msg *message) (exit bool) {
+	if msg.Method == "" {
+		// An answer to a request this process sent.
+		return false
+	}
 	params := msg.Params
 	if params == nil {
 		params = map[string]any{}
 	}
+	request := len(msg.ID) > 0 && string(msg.ID) != "null"
 	switch msg.Method {
 	case "winc/exit":
 		return true
@@ -166,6 +192,10 @@ func (s *state) handle(msg *message) (exit bool) {
 	case "winc/documentSaved":
 		if p, ok := params["path"].(string); ok && p == s.path {
 			_ = s.refresh(nil)
+		}
+	default:
+		if request {
+			_ = s.replyError(msg.ID, -32601, msg.Method+" is not handled")
 		}
 	}
 	return false
