@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0
+
+- Prepared for Winc Registry: `plugins/file-size/` layout, two-segment ID, MIT `LICENSE`, `license` field, `winc >0.4.0`, and `main.binaries` for six OS/architecture release archives extracted to `.winc-bin/`. Data handling documented in the READMEs.
+
 ## 0.4.0
 
 - Ship prebuilt Go binaries in `bin/` built by GitHub Actions; no Go toolchain needed at runtime. macOS / Linux use an architecture-selecting launcher script, Windows uses `file-size.exe`.
