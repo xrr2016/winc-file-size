@@ -37,33 +37,33 @@
     "binaries": {
       "macos-arm64": {
         "url": "https://github.com/xrr2016/winc-file-size/releases/download/native-v0.5.0/file-size-macos-arm64.zip",
-        "sha256": "402a16d6df6ab4dde20ac6f3b0b8cb14401fb35c830ac40589e2fedc823ef12f",
-        "size": 755106
+        "sha256": "fed95d74696c25d68e7cd761618bb3588c776572c6cd8c180de5f3a911e2d586",
+        "size": 756988
       },
       "macos-x64": {
         "url": "https://github.com/xrr2016/winc-file-size/releases/download/native-v0.5.0/file-size-macos-x64.zip",
-        "sha256": "b5de4c60125feb64094ea7a70bf2056e9c95a6737050621a6eed66301a890eb7",
-        "size": 782731
+        "sha256": "ef498db20e06887eb06b1ed42886d037d249e32f7891f7cdbca8a26cc3349b65",
+        "size": 784294
       },
       "linux-arm64": {
         "url": "https://github.com/xrr2016/winc-file-size/releases/download/native-v0.5.0/file-size-linux-arm64.zip",
-        "sha256": "a8096ca9fa9b63ff055163ba42c29320a05dddfd30b0372949549d9136a27288",
-        "size": 699511
+        "sha256": "110a7e0a1d1e91bc16c084d273428b1fb251348af41cc0f3d96bc61b99c0dbdc",
+        "size": 700837
       },
       "linux-x64": {
         "url": "https://github.com/xrr2016/winc-file-size/releases/download/native-v0.5.0/file-size-linux-x64.zip",
-        "sha256": "7a803cc0a3a48df426539df4fced8aacfbdeb738e5a8163657985b3ce8ad641e",
-        "size": 753313
+        "sha256": "215a9ecc12dbaa67ee126911c4ab8b110c8d79519d29691aab817afa85a918f1",
+        "size": 754837
       },
       "windows-arm64": {
         "url": "https://github.com/xrr2016/winc-file-size/releases/download/native-v0.5.0/file-size-windows-arm64.zip",
-        "sha256": "67471d6be4c2708f3be2ae93d57351dd899925f3034480e17a8ae6cf4e4db999",
-        "size": 734756
+        "sha256": "963aab4d965babfb0ed7edb2ba4e69eac4431acc7c028656b31aae16ff3b8085",
+        "size": 735825
       },
       "windows-x64": {
         "url": "https://github.com/xrr2016/winc-file-size/releases/download/native-v0.5.0/file-size-windows-x64.zip",
-        "sha256": "537d0fcad81c66d4f37529ed985e1fc8783aff124c248fa973367d595e92b71e",
-        "size": 802539
+        "sha256": "d39e0f63109b3799a855cc37626892221b134a9e6c203797a8f575119cb68dad",
+        "size": 804029
       }
     }
   },
