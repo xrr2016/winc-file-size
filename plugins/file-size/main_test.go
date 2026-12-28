@@ -107,7 +107,7 @@ func TestProtocolFlow(t *testing.T) {
 	if err := json.Unmarshal(b, &status); err != nil {
 		t.Fatal(err)
 	}
-	if status.ID != "size" || status.Text == nil || *status.Text != "2.0 KB" || status.Align != "right" {
+	if status.ID != "size" || status.Text == nil || *status.Text != "2.0 KB" || status.Align != "left" {
 		t.Errorf("first status = %+v", status)
 	}
 	if status.Tooltip == nil || *status.Tooltip != "sample.txt · 2,048 字节" {

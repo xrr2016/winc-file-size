@@ -1,6 +1,6 @@
 # File Size
 
-A Winc code plugin that shows the current file's size directly in the status bar, on the right side. The value updates when you switch editors or save the file, and clicking the size shows the exact byte count in a notification.
+A Winc code plugin that shows the current file's size directly in the status bar, at the start of the plugin status item group. The value updates when you switch editors or save the file, and clicking the size shows the exact byte count in a notification.
 
 ## Requirements
 
@@ -13,7 +13,7 @@ Install from the Winc Registry (Winc >= 0.4.0), or load this directory via Setti
 
 ## How it works
 
-`main.go` is the plugin source. The process reads JSON-RPC messages from Winc over stdin / stdout and tracks the active editor through `winc/activeEditorChanged`. For a file-backed document it measures the size on disk with `os.Stat` and publishes the formatted value (B / KB / MB / GB) to the status bar with `winc/setStatus` (`align: "right"`).
+`main.go` is the plugin source. The process reads JSON-RPC messages from Winc over stdin / stdout and tracks the active editor through `winc/activeEditorChanged`. For a file-backed document it measures the size on disk with `os.Stat` and publishes the formatted value (B / KB / MB / GB) to the status bar with `winc/setStatus` (`align: "left"`).
 
 ## Data handling
 

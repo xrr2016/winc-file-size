@@ -150,7 +150,7 @@ func (s *state) refresh(newPath *string) error {
 		ID:      "size",
 		Text:    &text,
 		Tooltip: &tooltip,
-		Align:   "right",
+		Align:   "left",
 	})
 }
 

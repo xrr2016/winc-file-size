@@ -1,6 +1,6 @@
 # 文件大小
 
-在 Winc 状态栏右侧直接显示当前文件的大小。切换编辑器或保存文件后自动更新，点击数值会以通知显示精确字节数。
+在 Winc 状态栏插件项分组的开头直接显示当前文件的大小。切换编辑器或保存文件后自动更新，点击数值会以通知显示精确字节数。
 
 ## 环境要求
 
@@ -13,7 +13,7 @@
 
 ## 实现方式
 
-`main.go` 是插件源码。进程通过标准输入/输出上的 JSON-RPC 与 Winc 通信，监听 `winc/activeEditorChanged` 跟踪当前编辑器，对已保存到磁盘的文件用 `os.Stat` 测量大小，再用 `winc/setStatus`（`align: "right"`）把换算后的数值（B / KB / MB / GB）写到状态栏。
+`main.go` 是插件源码。进程通过标准输入/输出上的 JSON-RPC 与 Winc 通信，监听 `winc/activeEditorChanged` 跟踪当前编辑器，对已保存到磁盘的文件用 `os.Stat` 测量大小，再用 `winc/setStatus`（`align: "left"`）把换算后的数值（B / KB / MB / GB）写到状态栏。
 
 ## 数据处理
 
