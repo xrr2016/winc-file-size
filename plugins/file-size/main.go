@@ -35,14 +35,9 @@ type statusParams struct {
 	Align   string  `json:"align,omitempty"`
 }
 
-type notifyParams struct {
-	Message string `json:"message"`
-}
-
 type state struct {
 	out  io.Writer
 	path string
-	size *int64
 }
 
 func readMessage(r *bufio.Reader) (*message, error) {
@@ -125,7 +120,6 @@ func commas(n int64) string {
 }
 
 func (s *state) clearStatus() error {
-	s.size = nil
 	return send(s.out, "winc/setStatus", statusParams{ID: "size", Text: nil})
 }
 
@@ -143,7 +137,6 @@ func (s *state) refresh(newPath *string) error {
 		return s.clearStatus()
 	}
 	size := info.Size()
-	s.size = &size
 	text := human(size)
 	tooltip := fmt.Sprintf("%s · %s 字节", filepath.Base(s.path), commas(size))
 	return send(s.out, "winc/setStatus", statusParams{
@@ -173,13 +166,6 @@ func (s *state) handle(msg *message) (exit bool) {
 	case "winc/documentSaved":
 		if p, ok := params["path"].(string); ok && p == s.path {
 			_ = s.refresh(nil)
-		}
-	case "winc/statusClicked":
-		if params["id"] == "size" && s.path != "" && s.size != nil {
-			size := *s.size
-			_ = send(s.out, "winc/notify", notifyParams{
-				Message: fmt.Sprintf("%s · %s (%s 字节)", filepath.Base(s.path), human(size), commas(size)),
-			})
 		}
 	}
 	return false

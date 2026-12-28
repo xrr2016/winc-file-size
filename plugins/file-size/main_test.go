@@ -72,7 +72,7 @@ func TestProtocolFlow(t *testing.T) {
 	input := frame(t, "winc/activeEditorChanged", map[string]any{"path": path}) +
 		frame(t, "winc/statusClicked", map[string]any{"id": "size"}) +
 		frame(t, "winc/documentSaved", map[string]any{"path": filepath.Join(dir, "other.txt")}) +
-		frame(t, "winc/statusClicked", map[string]any{"id": "size"}) +
+		frame(t, "winc/documentSaved", map[string]any{"path": path}) +
 		frame(t, "winc/activeEditorChanged", map[string]any{"path": ""}) +
 		frame(t, "winc/exit", map[string]any{})
 
@@ -90,7 +90,7 @@ func TestProtocolFlow(t *testing.T) {
 	}
 
 	got := decodeFrames(t, out.String())
-	wantMethods := []string{"winc/setStatus", "winc/notify", "winc/notify", "winc/setStatus"}
+	wantMethods := []string{"winc/setStatus", "winc/setStatus", "winc/setStatus"}
 	if len(got) != len(wantMethods) {
 		t.Fatalf("got %d messages, want %d: %s", len(got), len(wantMethods), out.String())
 	}
@@ -113,7 +113,7 @@ func TestProtocolFlow(t *testing.T) {
 	if status.Tooltip == nil || *status.Tooltip != "sample.txt · 2,048 字节" {
 		t.Errorf("tooltip = %v", status.Tooltip)
 	}
-	b, _ = json.Marshal(got[3].Params)
+	b, _ = json.Marshal(got[2].Params)
 	if err := json.Unmarshal(b, &status); err != nil {
 		t.Fatal(err)
 	}

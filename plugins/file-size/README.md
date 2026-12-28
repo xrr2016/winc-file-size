@@ -1,6 +1,6 @@
 # File Size
 
-A Winc code plugin that shows the current file's size directly in the status bar, at the start of the plugin status item group. The value updates when you switch editors or save the file, and clicking the size shows the exact byte count in a notification.
+A Winc code plugin that shows the current file's size directly in the status bar, at the start of the plugin status item group. The value updates when you switch editors or save the file.
 
 ## Requirements
 

@@ -5,9 +5,9 @@ Winc Registry **code plugin** (`type: "code"`, Winc >= 0.4.0) at `plugins/file-s
 ## Runtime / protocol
 - The launched binary is a long-lived child process speaking JSON-RPC over stdin/stdout with `Content-Length` headers, blank line, then UTF-8 body. **Never print to stdout** — unframed output breaks the Winc protocol; log to stderr instead.
 - Outgoing messages are notifications (`{"jsonrpc":"2.0","method":...,"params":...}`) with no `id` or reply correlation.
-- Handled methods: `winc/initialize`, `winc/settingsChanged`, `winc/activeEditorChanged`, `winc/documentSaved`, `winc/statusClicked`, `winc/exit`. `documentSaved` refreshes only when `params.path == state.path`; a non-string/missing `path` on `activeEditorChanged` keeps the previously tracked path.
-- Status item `id: "size"` is shared between `winc/setStatus` (`align: "left"`, the start of the plugin's right-side status item group — Winc's API has no absolute left-edge placement) and `winc/statusClicked`; rename both together. Clearing sends `"text": null` and no tooltip/align.
-- Size comes from `os.Stat` on disk: unsaved buffer changes are excluded, and paths outside the workspace (no `file` permission) show no size. Tooltip/notification strings hardcode Chinese `字节`.
+- Handled methods: `winc/initialize`, `winc/settingsChanged`, `winc/activeEditorChanged`, `winc/documentSaved`, `winc/exit`. `documentSaved` refreshes only when `params.path == state.path`; a non-string/missing `path` on `activeEditorChanged` keeps the previously tracked path. `winc/statusClicked` is ignored (no click notification).
+- Status item `id: "size"` is published via `winc/setStatus` (`align: "left"`, the start of the plugin's right-side status item group — Winc's API has no absolute left-edge placement). Clearing sends `"text": null` and no tooltip/align.
+- Size comes from `os.Stat` on disk: unsaved buffer changes are excluded, and paths outside the workspace (no `file` permission) show no size. The hover tooltip hardcodes Chinese `字节`.
 
 ## Registry manifest
 - `id` must have at least two dot-separated lowercase segments (`coldstonestudio.file-size` is an assumed placeholder based on the local user name — replace with your GitHub handle before registering; `winc.*` is official-only). `version` must match both `CHANGELOG.md` and the registration TOML.
