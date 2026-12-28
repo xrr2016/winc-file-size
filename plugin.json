@@ -1,0 +1,21 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "code",
+  "id": "file-size",
+  "name": "%plugin.name%",
+  "description": "%plugin.description%",
+  "version": "0.3.0",
+  "winc": ">=0.4.0",
+  "platforms": ["macos", "windows", "linux"],
+  "permissions": [
+    { "kind": "process", "command": "go" },
+    { "kind": "file", "scope": "workspace" }
+  ],
+  "main": {
+    "command": "go run ${plugin:dir}/main.go",
+    "files": ["go.mod"],
+    "documents": ["*"]
+  },
+  "contributes": {}
+}

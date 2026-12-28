@@ -1,0 +1,4 @@
+{
+  "plugin.name": "File Size",
+  "plugin.description": "Shows the current file's size directly in the status bar."
+}

@@ -1,0 +1,4 @@
+{
+  "plugin.name": "文件大小",
+  "plugin.description": "在状态栏直接显示当前文件的大小。"
+}
