@@ -9,7 +9,7 @@ A Winc code plugin that shows the current file's size directly in the status bar
 
 ## Install
 
-Install from the Winc Registry (Winc > 0.4.0), or load this directory via Settings → Plugins → Add Plugin → Load Development Plugin after the binaries have been extracted. Approve the process and workspace file permissions on first enable.
+Install from the Winc Registry (Winc >= 0.4.0), or load this directory via Settings → Plugins → Add Plugin → Load Development Plugin after the binaries have been extracted. Approve the process and workspace file permissions on first enable.
 
 ## How it works
 

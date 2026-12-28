@@ -1,0 +1,2 @@
+# Local dev-load binaries; release binaries come from GitHub Actions / main.binaries
+.winc-bin/
