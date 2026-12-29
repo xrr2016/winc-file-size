@@ -43,34 +43,34 @@
     ],
     "binaries": {
       "macos-arm64": {
-        "url": "https://github.com/xrr2016/winc-file-size/releases/download/native-v0.5.0/file-size-macos-arm64.zip",
-        "sha256": "fed95d74696c25d68e7cd761618bb3588c776572c6cd8c180de5f3a911e2d586",
-        "size": 756988
+        "url": "https://github.com/xrr2016/winc-file-size/releases/download/native-v0.5.1/file-size-macos-arm64.zip",
+        "sha256": "187ad9ede5634f0db01b92266a904325fc5b2ba62cd9948bd4fd0a1007ae366f",
+        "size": 756982
       },
       "macos-x64": {
-        "url": "https://github.com/xrr2016/winc-file-size/releases/download/native-v0.5.0/file-size-macos-x64.zip",
-        "sha256": "ef498db20e06887eb06b1ed42886d037d249e32f7891f7cdbca8a26cc3349b65",
+        "url": "https://github.com/xrr2016/winc-file-size/releases/download/native-v0.5.1/file-size-macos-x64.zip",
+        "sha256": "40a5b8c46778851ca14ceb19a4c40fc49682116146a626af53b4905a3d4a05a8",
         "size": 784294
       },
       "linux-arm64": {
-        "url": "https://github.com/xrr2016/winc-file-size/releases/download/native-v0.5.0/file-size-linux-arm64.zip",
-        "sha256": "110a7e0a1d1e91bc16c084d273428b1fb251348af41cc0f3d96bc61b99c0dbdc",
-        "size": 700837
+        "url": "https://github.com/xrr2016/winc-file-size/releases/download/native-v0.5.1/file-size-linux-arm64.zip",
+        "sha256": "7c5702e0eef0dfa3e0287a1fb8ec48895f9ec3dd870d0d14cf2fb3541a1938d2",
+        "size": 700835
       },
       "linux-x64": {
-        "url": "https://github.com/xrr2016/winc-file-size/releases/download/native-v0.5.0/file-size-linux-x64.zip",
-        "sha256": "215a9ecc12dbaa67ee126911c4ab8b110c8d79519d29691aab817afa85a918f1",
+        "url": "https://github.com/xrr2016/winc-file-size/releases/download/native-v0.5.1/file-size-linux-x64.zip",
+        "sha256": "9871ca89d3379f3169f1e1d9c7a5046314a114350341a2b765cdafe5076c7637",
         "size": 754837
       },
       "windows-arm64": {
-        "url": "https://github.com/xrr2016/winc-file-size/releases/download/native-v0.5.0/file-size-windows-arm64.zip",
-        "sha256": "963aab4d965babfb0ed7edb2ba4e69eac4431acc7c028656b31aae16ff3b8085",
-        "size": 735825
+        "url": "https://github.com/xrr2016/winc-file-size/releases/download/native-v0.5.1/file-size-windows-arm64.zip",
+        "sha256": "d72f107b7b4ec81038511bffdb36b69802eeeabf9f8c7070a5f6aa780e5ca236",
+        "size": 735822
       },
       "windows-x64": {
-        "url": "https://github.com/xrr2016/winc-file-size/releases/download/native-v0.5.0/file-size-windows-x64.zip",
-        "sha256": "d39e0f63109b3799a855cc37626892221b134a9e6c203797a8f575119cb68dad",
-        "size": 804029
+        "url": "https://github.com/xrr2016/winc-file-size/releases/download/native-v0.5.1/file-size-windows-x64.zip",
+        "sha256": "f5ae551d6cf4707c91290a414a9f2d4c1b1aa4d7849041787ab7744bc5ebd6a8",
+        "size": 804027
       }
     }
   },
