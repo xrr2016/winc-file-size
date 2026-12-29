@@ -27,6 +27,16 @@ jobs:
         with:
           go-version-file: plugins/file-size/go.mod
           cache: false
+      - name: Fail if version already released
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          tag=$(python -c "import json; print('native-v' + json.load(open('plugin.json'))['version'])")
+          if gh release view "$tag" --repo "$REPO" >/dev/null 2>&1; then
+            echo "Release $tag already exists. Bump 'version' in plugin.json before building; refusing to overwrite a published release." >&2
+            exit 1
+          fi
       - name: Check formatting
         run: |
           unformatted=$(gofmt -l .)

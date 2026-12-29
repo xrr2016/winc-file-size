@@ -5,7 +5,7 @@
   "id": "coldstoneboy.file-size",
   "name": "%plugin.name%",
   "description": "%plugin.description%",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "winc": ">=0.4.0",
   "license": "MIT",
   "categories": [
@@ -36,6 +36,7 @@
       "linux": "${plugin:dir}/.winc-bin/file-size",
       "windows": "${plugin:dir}/.winc-bin/file-size.exe"
     },
+    "documents": ["*"],
     "platforms": [
       "macos",
       "linux",

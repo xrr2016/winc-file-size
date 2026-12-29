@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.2
+
+- Add `main.documents: ["*"]` to the published manifest so Winc starts the process and shows the status item when installed from the Registry. Winc now follows every open text document and sends its text; the plugin ignores that content and still only uses the file path and on-disk size.
+- Build workflow now fails when the release tag `native-v<version>` already exists, so publishing never overwrites an already-registered release and invalidates its checksums.
+
 ## 0.5.1
 
 - Clear the status item when the active editor has no path (image, terminal, untitled buffer) instead of keeping the previous file's size.

@@ -5,7 +5,7 @@
   "id": "coldstoneboy.file-size",
   "name": "File Size",
   "description": "Shows the current file's size directly in the status bar.",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "winc": ">=0.4.0",
   "platforms": ["macos", "windows", "linux"],
   "permissions": [

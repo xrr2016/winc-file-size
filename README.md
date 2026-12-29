@@ -4,4 +4,4 @@ Repository for the `coldstoneboy.file-size` Winc code plugin. The plugin lives i
 
 - Plugin documentation: [`plugins/file-size/README.md`](plugins/file-size/README.md) (中文: [`README.zh-CN.md`](plugins/file-size/README.zh-CN.md))
 - Build workflow: [`.github/workflows/build.yml`](.github/workflows/build.yml) builds and releases the prebuilt binaries declared in `main.binaries` and fills their `sha256`/`size` values in the manifest.
-- Registry registration: add `plugins/coldstoneboy.file-size.toml` to [DEEIX-AI/winc-registry](https://github.com/DEEIX-AI/winc-registry) with this repository's owner/repository IDs, path `plugins/file-size`, version `0.5.1` and the full commit SHA.
+- Registry registration: add `plugins/coldstoneboy.file-size.toml` to [DEEIX-AI/winc-registry](https://github.com/DEEIX-AI/winc-registry) with this repository's owner/repository IDs, path `plugins/file-size`, version `0.5.2` and the full commit SHA.

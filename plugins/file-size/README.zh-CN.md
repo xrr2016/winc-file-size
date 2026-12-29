@@ -13,11 +13,11 @@
 
 ## 实现方式
 
-`main.go` 是插件源码。进程通过标准输入/输出上的 JSON-RPC 与 Winc 通信，监听 `winc/activeEditorChanged` 跟踪当前编辑器，对已保存到磁盘的文件用 `os.Stat` 测量大小，再用 `winc/setStatus`（`align: "left"`）把换算后的数值（B / KB / MB / GB）写到状态栏。
+`main.go` 是插件源码。进程通过标准输入/输出上的 JSON-RPC 与 Winc 通信，监听 `winc/activeEditorChanged` 跟踪当前编辑器。清单中设置了 `main.documents: ["*"]`，因此 Winc 会为任何打开的文本文件启动该进程并跟踪它。对已保存到磁盘的文件用 `os.Stat` 测量大小，再用 `winc/setStatus`（`align: "left"`）把换算后的数值（B / KB / MB / GB）写到状态栏。
 
 ## 数据处理
 
-- 读取：stdin 上来自 Winc 的 JSON-RPC 通知（当前编辑器路径、保存事件、状态栏点击），以及通过 `os.Stat` 获取当前工作区文件的磁盘大小；不会读取文件内容。
+- 读取：stdin 上来自 Winc 的 JSON-RPC 通知。由于 `main.documents` 设为 `["*"]`，Winc 会跟踪所有打开的文本文件并发送其完整内容与增量修改（`winc/documentOpened`、`winc/documentChanged`、`winc/documentClosed`）；插件不使用这些文本内容，只从 `winc/activeEditorChanged` 取文件路径，并用 `os.Stat` 读取工作区文件的磁盘大小。不会分析或使用文件内容。
 - 保存：仅内存中的当前路径与最近一次测量的大小，不写入任何文件或配置。
 - 发送：通过 stdout 向 Winc 发送 `winc/setStatus` 与 `winc/notify`；不向任何外部服务发送数据。唯一的下载是已注册 GitHub Release 中的预编译二进制压缩包，并经 SHA-256 校验。
 

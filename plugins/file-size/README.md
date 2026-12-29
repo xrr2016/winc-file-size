@@ -13,11 +13,11 @@ Install from the Winc Registry (Winc >= 0.4.0), or load this directory via Setti
 
 ## How it works
 
-`main.go` is the plugin source. The process reads JSON-RPC messages from Winc over stdin / stdout and tracks the active editor through `winc/activeEditorChanged`. For a file-backed document it measures the size on disk with `os.Stat` and publishes the formatted value (B / KB / MB / GB) to the status bar with `winc/setStatus` (`align: "left"`).
+`main.go` is the plugin source. The process reads JSON-RPC messages from Winc over stdin / stdout and tracks the active editor through `winc/activeEditorChanged`. The manifest sets `main.documents: ["*"]`, so Winc starts the process for any opened text document and follows it. For a file-backed document the plugin measures the size on disk with `os.Stat` and publishes the formatted value (B / KB / MB / GB) to the status bar with `winc/setStatus` (`align: "left"`).
 
 ## Data handling
 
-- Reads: JSON-RPC notifications from Winc on stdin (active editor path, save events, status clicks), and the on-disk size of the active workspace file via `os.Stat`. File contents are never read.
+- Reads: JSON-RPC messages from Winc on stdin. Because `main.documents` is `["*"]`, Winc follows every opened text document and sends its full text and edits (`winc/documentOpened`, `winc/documentChanged`, `winc/documentClosed`); the plugin ignores that text and only uses the file path from `winc/activeEditorChanged`, plus the on-disk size of the active workspace file via `os.Stat`. File contents are not analyzed or used.
 - Stores: only in-memory state (current path and last measured size); no files, caches or settings are written.
 - Sends: `winc/setStatus` and `winc/notify` messages on stdout back to Winc. No data is sent to any external service. The only network download is the prebuilt binary archive from the registered GitHub release, verified by SHA-256.
 
