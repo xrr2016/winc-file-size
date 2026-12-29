@@ -74,6 +74,8 @@ func TestProtocolFlow(t *testing.T) {
 		frame(t, "winc/documentSaved", map[string]any{"path": filepath.Join(dir, "other.txt")}) +
 		frame(t, "winc/documentSaved", map[string]any{"path": path}) +
 		frame(t, "winc/activeEditorChanged", map[string]any{"path": ""}) +
+		frame(t, "winc/activeEditorChanged", map[string]any{"path": path}) +
+		frame(t, "winc/activeEditorChanged", map[string]any{}) +
 		frame(t, "winc/exit", map[string]any{})
 
 	r := bufio.NewReader(strings.NewReader(input))
@@ -90,7 +92,7 @@ func TestProtocolFlow(t *testing.T) {
 	}
 
 	got := decodeFrames(t, out.String())
-	wantMethods := []string{"winc/setStatus", "winc/setStatus", "winc/setStatus"}
+	wantMethods := []string{"winc/setStatus", "winc/setStatus", "winc/setStatus", "winc/setStatus", "winc/setStatus"}
 	if len(got) != len(wantMethods) {
 		t.Fatalf("got %d messages, want %d: %s", len(got), len(wantMethods), out.String())
 	}
@@ -113,12 +115,21 @@ func TestProtocolFlow(t *testing.T) {
 	if status.Tooltip == nil || *status.Tooltip != "sample.txt · 2,048 字节" {
 		t.Errorf("tooltip = %v", status.Tooltip)
 	}
-	b, _ = json.Marshal(got[2].Params)
-	if err := json.Unmarshal(b, &status); err != nil {
-		t.Fatal(err)
-	}
-	if status.Text != nil {
-		t.Errorf("cleared status text = %v, want null", *status.Text)
+	// Empty path, a real path again, then a missing path: cleared, set, cleared.
+	for _, i := range []struct {
+		index   int
+		cleared bool
+	}{{2, true}, {3, false}, {4, true}} {
+		b, _ = json.Marshal(got[i.index].Params)
+		if err := json.Unmarshal(b, &status); err != nil {
+			t.Fatal(err)
+		}
+		if i.cleared && status.Text != nil {
+			t.Errorf("message %d cleared status text = %v, want null", i.index, *status.Text)
+		}
+		if !i.cleared && (status.Text == nil || *status.Text != "2.0 KB") {
+			t.Errorf("message %d status text = %v, want 2.0 KB", i.index, status.Text)
+		}
 	}
 }
 

@@ -184,11 +184,12 @@ func (s *state) handle(msg *message) (exit bool) {
 	case "winc/initialize", "winc/settingsChanged":
 		_ = s.refresh(nil)
 	case "winc/activeEditorChanged":
-		var path *string
-		if p, ok := params["path"].(string); ok {
-			path = &p
+		// No path (image, terminal, untitled buffer) clears the status.
+		p, ok := params["path"].(string)
+		if !ok {
+			p = ""
 		}
-		_ = s.refresh(path)
+		_ = s.refresh(&p)
 	case "winc/documentSaved":
 		if p, ok := params["path"].(string); ok && p == s.path {
 			_ = s.refresh(nil)

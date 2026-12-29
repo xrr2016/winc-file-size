@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1
+
+- Clear the status item when the active editor has no path (image, terminal, untitled buffer) instead of keeping the previous file's size.
+- Narrow the blanket `process` permission to the plugin's own two binaries (`file-size` / `file-size.exe`).
+- Registry ID aligned to `coldstoneboy.file-size` in both manifests.
+
 ## 0.5.0
 
 - Prepared for Winc Registry: `plugins/file-size/` layout, two-segment ID, MIT `LICENSE`, `license` field, `winc >=0.4.0`, and `main.binaries` for six OS/architecture release archives extracted to `.winc-bin/`. Data handling documented in the READMEs. Status item now uses `align: "left"` and click-to-notify was removed.

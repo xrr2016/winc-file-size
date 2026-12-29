@@ -2,14 +2,21 @@
   "$schema": "https://winc.si/schema/plugin.schema.json",
   "manifestVersion": 1,
   "type": "code",
-  "id": "coldstonestudio.file-size",
+  "id": "coldstoneboy.file-size",
   "name": "File Size",
   "description": "Shows the current file's size directly in the status bar.",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "winc": ">=0.4.0",
   "platforms": ["macos", "windows", "linux"],
   "permissions": [
-    "process",
+    {
+      "kind": "process",
+      "command": "${plugin:dir}/plugins/file-size/.winc-bin/file-size"
+    },
+    {
+      "kind": "process",
+      "command": "${plugin:dir}/plugins/file-size/.winc-bin/file-size.exe"
+    },
     { "kind": "file", "scope": "workspace" }
   ],
   "main": {
